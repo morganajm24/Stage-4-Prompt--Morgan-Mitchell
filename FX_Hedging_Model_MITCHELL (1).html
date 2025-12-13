@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Calibri, Arial, sans-serif; margin: 20px; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+  th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+  th { background-color: #4472C4; color: white; font-weight: bold; }
+  .section-header { background-color: #4472C4; color: white; font-weight: bold; font-size: 14pt; padding: 10px; margin-top: 20px; }
+  .yellow { background-color: #FFFF00; } /* Inputs */
+  .blue { background-color: #ADD8E6; } /* Assumptions */
+  .green { background-color: #90EE90; } /* Formulas */
+  .gray { background-color: #D3D3D3; } /* Outputs */
+  .currency { text-align: right; }
+  .number { text-align: right; }
+  h1 { color: #2E5090; border-bottom: 3px solid #2E5090; padding-bottom: 10px; }
+  .info { background-color: #E7E6E6; padding: 10px; margin-bottom: 20px; border-left: 4px solid #2E5090; }
+</style>
+</head>
+<body>
+
+<h1>FX HEDGING MODEL - EUR/USD RECEIVABLE EXPOSURE</h1>
+<div class="info">
+  <strong>Scenario:</strong> EUR 12,500,000 receivable due in 1 year<br>
+  <strong>Created:</strong> 12/7/2025<br>
+  <strong>Purpose:</strong> Compare Forward, Money Market, and Put Option hedging strategies<br>
+  <strong>Recommendation:</strong> See Stage 5 analysis
+</div>
+
+<div class="section-header">SECTION A: INPUT VARIABLES & MARKET DATA</div>
+<table>
+  <tr>
+    <th>Variable Name</th>
+    <th>Symbol</th>
+    <th>Value</th>
+    <th>Unit</th>
+    <th>Source</th>
+  </tr>
+  <tr>
+    <td>Foreign Currency Amount</td>
+    <td>FC_AMT</td>
+    <td class="yellow number">12,500,000</td>
+    <td>EUR</td>
+    <td>Company data</td>
+  </tr>
+  <tr>
+    <td>Time to Maturity (Days)</td>
+    <td>T_DAYS</td>
+    <td class="yellow number">360</td>
+    <td>days</td>
+    <td>Derived</td>
+  </tr>
+  <tr>
+    <td>Time to Maturity (Years)</td>
+    <td>T_YRS</td>
+    <td class="yellow number">1</td>
+    <td>years</td>
+    <td>Calculated</td>
+  </tr>
+  <tr>
+    <td>Current Spot Rate</td>
+    <td>S0_in</td>
+    <td class="blue number">1.1567</td>
+    <td>USD/EUR</td>
+    <td>Google Finance</td>
+  </tr>
+  <tr>
+    <td>1-Year Forward Rate</td>
+    <td>F0_in</td>
+    <td class="blue number">1.091</td>
+    <td>USD/EUR</td>
+    <td>Provided</td>
+  </tr>
+  <tr>
+    <td>USD Interest Rate</td>
+    <td>R_USD</td>
+    <td class="blue number">4.50%</td>
+    <td>% p.a.</td>
+    <td>fiscaldata.treasury.gov</td>
+  </tr>
+  <tr>
+    <td>EUR Interest Rate</td>
+    <td>R_EUR</td>
+    <td class="blue number">2.00%</td>
+    <td>% p.a.</td>
+    <td>ecb.europa.eu</td>
+  </tr>
+  <tr>
+    <td>Put Strike Price</td>
+    <td>K_PUT</td>
+    <td class="yellow number">1.1567</td>
+    <td>USD/EUR</td>
+    <td>Analyst choice</td>
+  </tr>
+  <tr>
+    <td>Put Premium</td>
+    <td>PREM_PUT</td>
+    <td class="blue number">0.017</td>
+    <td>USD/EUR</td>
+    <td>Scenario</td>
+  </tr>
+  <tr>
+    <td>Call Premium (Reference)</td>
+    <td>PREM_CALL</td>
+    <td class="blue number">0.022</td>
+    <td>USD/EUR</td>
+    <td>Scenario</td>
+  </tr>
+</table>
+
+<div class="section-header">SECTION B: HEDGE STRATEGY CALCULATIONS</div>
+
+<h3>1. FORWARD HEDGE</h3>
+<table>
+  <tr>
+    <th>Description</th>
+    <th>Named Range</th>
+    <th>Value (USD)</th>
+    <th>Formula</th>
+  </tr>
+  <tr>
+    <td>Locked-in USD Proceeds</td>
+    <td>USDforward</td>
+    <td class="gray currency">$13,637,500.00</td>
+    <td class="green">=FC_AMT*F0_in</td>
+  </tr>
+</table>
+
+<h3>2. MONEY MARKET HEDGE (3-Step)</h3>
+<table>
+  <tr>
+    <th>Step</th>
+    <th>Value</th>
+    <th>Unit</th>
+    <th>Formula</th>
+  </tr>
+  <tr>
+    <td>Step a: Borrow EUR Today</td>
+    <td class="green currency">12,254,901.961</td>
+    <td>EUR</td>
+    <td class="green">=FC_AMT/(1+R_EUR*T_YRS)</td>
+  </tr>
+  <tr>
+    <td>Step b: Convert to USD at Spot</td>
+    <td class="green currency">$14,175,245.098</td>
+    <td>USD</td>
+    <td class="green">=Step_a*S0_in</td>
+  </tr>
+  <tr>
+    <td>Step c: Invest USD to Maturity</td>
+    <td class="green currency">$14,813,131.127</td>
+    <td>USD</td>
+    <td class="green">=Step_b*(1+R_USD*T_YRS)</td>
+  </tr>
+  <tr>
+    <td><strong>Named Range: USDMM</strong></td>
+    <td class="gray currency"><strong>$14,813,131.127</strong></td>
+    <td>USD</td>
+    <td>Final guaranteed proceeds</td>
+  </tr>
+  <tr>
+    <td>IRP Check</td>
+    <td colspan="2" style="background-color: #FFE6E6; color: #CC0000; font-weight: bold;">IRP VIOLATED</td>
+    <td>USDMM > USDforward</td>
+  </tr>
+</table>
+
+<h3>3. PROTECTIVE PUT OPTION</h3>
+<table>
+  <tr>
+    <th>Metric</th>
+    <th>Named Range</th>
+    <th>Value</th>
+    <th>Formula</th>
+  </tr>
+  <tr>
+    <td>Amortized Premium Cost</td>
+    <td>APC</td>
+    <td class="green currency">$222,062.50</td>
+    <td class="green">=FC_AMT*PREM_PUT*(1+R_USD*T_YRS)</td>
+  </tr>
+  <tr>
+    <td>Break-Even Spot Rate</td>
+    <td>BE_put</td>
+    <td class="gray number">1.1745</td>
+    <td class="green">=K_PUT+(PREM_PUT*(1+R_USD*T_YRS))</td>
+  </tr>
+  <tr>
+    <td>Guaranteed Minimum Proceeds</td>
+    <td>Min_USDput</td>
+    <td class="gray currency">$14,236,687.50</td>
+    <td class="green">=(K_PUT*FC_AMT)-APC</td>
+  </tr>
+</table>
+
+<div class="section-header">SECTION C: SENSITIVITY ANALYSIS</div>
+<table>
+  <tr>
+    <th>ST (Spot Rate)</th>
+    <th>USDunhedged</th>
+    <th>USDforward</th>
+    <th>USDput</th>
+    <th>EERput</th>
+  </tr>
+
+  <tr>
+    <td class="number">1.0989</td>
+    <td class="currency">$13,735,812.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,236,687.50</td>
+    <td class="number">1.1389</td>
+  </tr>
+  <tr>
+    <td class="number">1.1039</td>
+    <td class="currency">$13,798,312.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,236,687.50</td>
+    <td class="number">1.1389</td>
+  </tr>
+  <tr>
+    <td class="number">1.1089</td>
+    <td class="currency">$13,860,812.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,236,687.50</td>
+    <td class="number">1.1389</td>
+  </tr>
+  <tr>
+    <td class="number">1.1139</td>
+    <td class="currency">$13,923,312.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,236,687.50</td>
+    <td class="number">1.1389</td>
+  </tr>
+  <tr>
+    <td class="number">1.1189</td>
+    <td class="currency">$13,985,812.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,236,687.50</td>
+    <td class="number">1.1389</td>
+  </tr>
+  <tr>
+    <td class="number">1.1239</td>
+    <td class="currency">$14,048,312.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,236,687.50</td>
+    <td class="number">1.1389</td>
+  </tr>
+  <tr>
+    <td class="number">1.1289</td>
+    <td class="currency">$14,110,812.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,236,687.50</td>
+    <td class="number">1.1389</td>
+  </tr>
+  <tr>
+    <td class="number">1.1339</td>
+    <td class="currency">$14,173,312.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,236,687.50</td>
+    <td class="number">1.1389</td>
+  </tr>
+  <tr>
+    <td class="number">1.1389</td>
+    <td class="currency">$14,235,812.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,236,687.50</td>
+    <td class="number">1.1389</td>
+  </tr>
+  <tr>
+    <td class="number">1.1439</td>
+    <td class="currency">$14,298,312.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,236,687.50</td>
+    <td class="number">1.1389</td>
+  </tr>
+  <tr>
+    <td class="number">1.1489</td>
+    <td class="currency">$14,360,812.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,236,687.50</td>
+    <td class="number">1.1389</td>
+  </tr>
+  <tr>
+    <td class="number">1.1539</td>
+    <td class="currency">$14,423,312.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,236,687.50</td>
+    <td class="number">1.1389</td>
+  </tr>
+  <tr>
+    <td class="number">1.1589</td>
+    <td class="currency">$14,485,812.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,263,750.00</td>
+    <td class="number">1.1411</td>
+  </tr>
+  <tr>
+    <td class="number">1.1639</td>
+    <td class="currency">$14,548,312.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,326,250.00</td>
+    <td class="number">1.1461</td>
+  </tr>
+  <tr>
+    <td class="number">1.1689</td>
+    <td class="currency">$14,610,812.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,388,750.00</td>
+    <td class="number">1.1511</td>
+  </tr>
+  <tr>
+    <td class="number">1.1739</td>
+    <td class="currency">$14,673,312.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,451,250.00</td>
+    <td class="number">1.1561</td>
+  </tr>
+  <tr>
+    <td class="number">1.1789</td>
+    <td class="currency">$14,735,812.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,513,750.00</td>
+    <td class="number">1.1611</td>
+  </tr>
+  <tr>
+    <td class="number">1.1839</td>
+    <td class="currency">$14,798,312.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,576,250.00</td>
+    <td class="number">1.1661</td>
+  </tr>
+  <tr>
+    <td class="number">1.1889</td>
+    <td class="currency">$14,860,812.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,638,750.00</td>
+    <td class="number">1.1711</td>
+  </tr>
+  <tr>
+    <td class="number">1.1939</td>
+    <td class="currency">$14,923,312.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,701,250.00</td>
+    <td class="number">1.1761</td>
+  </tr>
+  <tr>
+    <td class="number">1.1989</td>
+    <td class="currency">$14,985,812.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,763,750.00</td>
+    <td class="number">1.1811</td>
+  </tr>
+  <tr>
+    <td class="number">1.2039</td>
+    <td class="currency">$15,048,312.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,826,250.00</td>
+    <td class="number">1.1861</td>
+  </tr>
+  <tr>
+    <td class="number">1.2089</td>
+    <td class="currency">$15,110,812.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,888,750.00</td>
+    <td class="number">1.1911</td>
+  </tr>
+  <tr>
+    <td class="number">1.2139</td>
+    <td class="currency">$15,173,312.50</td>
+    <td class="currency">$13,637,500.00</td>
+    <td class="currency">$14,951,250.00</td>
+    <td class="number">1.1961</td>
+  </tr>
+</table>
+
+<div class="section-header">SECTION D: SUMMARY DASHBOARD</div>
+<table>
+  <tr>
+    <th>Strategy</th>
+    <th>Result (USD)</th>
+    <th>Key Takeaway</th>
+  </tr>
+  <tr>
+    <td>Forward Hedge</td>
+    <td class="gray currency">$13,637,500.00</td>
+    <td>Certainty benchmark (locked-in rate)</td>
+  </tr>
+  <tr>
+    <td>Money Market Hedge</td>
+    <td class="gray currency">$14,813,131.127</td>
+    <td>IRP cross-check (violation detected)</td>
+  </tr>
+  <tr>
+    <td>Protective Put - Min Floor</td>
+    <td class="gray currency">$14,236,687.50</td>
+    <td>Guaranteed minimum with upside retention</td>
+  </tr>
+  <tr>
+    <td>Break-Even Spot Rate</td>
+    <td class="gray number">1.1745</td>
+    <td>Spot rate where premium is recovered</td>
+  </tr>
+  <tr>
+    <td>Recommendation</td>
+    <td>TBD</td>
+    <td>See Stage 5 analysis</td>
+  </tr>
+</table>
+
+<div class="section-header">FORMULA DOCUMENTATION</div>
+<table>
+  <tr>
+    <th>Output Name</th>
+    <th>Named Range</th>
+    <th>Formula</th>
+  </tr>
+  <tr>
+    <td>Forward Hedge Proceeds</td>
+    <td>USDforward</td>
+    <td>=FC_AMT*F0_in</td>
+  </tr>
+  <tr>
+    <td>Money Market Hedge Proceeds</td>
+    <td>USDMM</td>
+    <td>=(FC_AMT/(1+R_EUR*T_YRS))*S0_in*(1+R_USD*T_YRS)</td>
+  </tr>
+  <tr>
+    <td>Amortized Premium Cost</td>
+    <td>APC</td>
+    <td>=FC_AMT*PREM_PUT*(1+R_USD*T_YRS)</td>
+  </tr>
+  <tr>
+    <td>Break-Even Rate</td>
+    <td>BE_put</td>
+    <td>=K_PUT+(PREM_PUT*(1+R_USD*T_YRS))</td>
+  </tr>
+  <tr>
+    <td>Minimum Put Proceeds</td>
+    <td>Min_USDput</td>
+    <td>=(K_PUT*FC_AMT)-APC</td>
+  </tr>
+  <tr>
+    <td>Put Option Proceeds (any ST)</td>
+    <td>USDput</td>
+    <td>=MAX(K_PUT,ST)*FC_AMT-APC</td>
+  </tr>
+  <tr>
+    <td>Effective Exchange Rate</td>
+    <td>EERput</td>
+    <td>=USDput/FC_AMT</td>
+  </tr>
+</table>
+
+<div class="info" style="margin-top: 30px;">
+  <strong>Color Legend:</strong><br>
+  <span style="background-color: #FFFF00; padding: 2px 8px; border: 1px solid #000;">YELLOW</span> = User Inputs / Decision Variables<br>
+  <span style="background-color: #ADD8E6; padding: 2px 8px; border: 1px solid #000;">BLUE</span> = Market Assumptions / External Data<br>
+  <span style="background-color: #90EE90; padding: 2px 8px; border: 1px solid #000;">GREEN</span> = Formula Cells / Calculations<br>
+  <span style="background-color: #D3D3D3; padding: 2px 8px; border: 1px solid #000;">GRAY</span> = Final Outputs / KPIs
+</div>
+
+</body>
+</html>

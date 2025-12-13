@@ -1,0 +1,408 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <Styles>
+  <Style ss:ID="Yellow">
+   <Interior ss:Color="#FFFF00" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="LightBlue">
+   <Interior ss:Color="#ADD8E6" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="LightGreen">
+   <Interior ss:Color="#90EE90" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="LightGray">
+   <Interior ss:Color="#D3D3D3" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="Header">
+   <Font ss:Bold="1" ss:Size="14"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="3"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="Currency">
+   <NumberFormat ss:Format="$#,##0.00"/>
+  </Style>
+  <Style ss:ID="Percent">
+   <NumberFormat ss:Format="0.00%"/>
+  </Style>
+  <Style ss:ID="Rate">
+   <NumberFormat ss:Format="0.0000"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="FX Hedge Analysis">
+  <Table>
+   <Row>
+    <Cell ss:MergeAcross="4" ss:StyleID="Header"><Data ss:Type="String">FX HEDGING MODEL - EUR/USD RECEIVABLE EXPOSURE</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Scenario: EUR 12,500,000 receivable due in 1 year</Data></Cell>
+   </Row>
+   <Row></Row>
+   
+   <Row>
+    <Cell ss:MergeAcross="4" ss:StyleID="Header"><Data ss:Type="String">SECTION A: INPUT VARIABLES & MARKET DATA</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Variable Name</Data></Cell>
+    <Cell><Data ss:Type="String">Symbol</Data></Cell>
+    <Cell><Data ss:Type="String">Value</Data></Cell>
+    <Cell><Data ss:Type="String">Unit</Data></Cell>
+    <Cell><Data ss:Type="String">Source</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Foreign Currency Amount</Data></Cell>
+    <Cell><Data ss:Type="String">FC_AMT</Data></Cell>
+    <Cell ss:StyleID="Yellow"><Data ss:Type="Number">12500000</Data></Cell>
+    <Cell><Data ss:Type="String">EUR</Data></Cell>
+    <Cell><Data ss:Type="String">Company data</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Time to Maturity (Days)</Data></Cell>
+    <Cell><Data ss:Type="String">T_DAYS</Data></Cell>
+    <Cell ss:StyleID="Yellow"><Data ss:Type="Number">360</Data></Cell>
+    <Cell><Data ss:Type="String">days</Data></Cell>
+    <Cell><Data ss:Type="String">Derived</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Time to Maturity (Years)</Data></Cell>
+    <Cell><Data ss:Type="String">T_YRS</Data></Cell>
+    <Cell ss:StyleID="Yellow"><Data ss:Type="Number">1</Data></Cell>
+    <Cell><Data ss:Type="String">years</Data></Cell>
+    <Cell><Data ss:Type="String">Calculated</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Current Spot Rate</Data></Cell>
+    <Cell><Data ss:Type="String">S0_in</Data></Cell>
+    <Cell ss:StyleID="LightBlue"><Data ss:Type="Number">1.1567</Data></Cell>
+    <Cell><Data ss:Type="String">USD/EUR</Data></Cell>
+    <Cell><Data ss:Type="String">Google Finance</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">1-Year Forward Rate</Data></Cell>
+    <Cell><Data ss:Type="String">F0_in</Data></Cell>
+    <Cell ss:StyleID="LightBlue"><Data ss:Type="Number">1.091</Data></Cell>
+    <Cell><Data ss:Type="String">USD/EUR</Data></Cell>
+    <Cell><Data ss:Type="String">Provided</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">USD Interest Rate</Data></Cell>
+    <Cell><Data ss:Type="String">R_USD</Data></Cell>
+    <Cell ss:StyleID="LightBlue"><Data ss:Type="Number">0.045</Data></Cell>
+    <Cell><Data ss:Type="String">% p.a.</Data></Cell>
+    <Cell><Data ss:Type="String">fiscaldata.treasury.gov</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">EUR Interest Rate</Data></Cell>
+    <Cell><Data ss:Type="String">R_EUR</Data></Cell>
+    <Cell ss:StyleID="LightBlue"><Data ss:Type="Number">0.02</Data></Cell>
+    <Cell><Data ss:Type="String">% p.a.</Data></Cell>
+    <Cell><Data ss:Type="String">ecb.europa.eu</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Put Strike Price</Data></Cell>
+    <Cell><Data ss:Type="String">K_PUT</Data></Cell>
+    <Cell ss:StyleID="Yellow"><Data ss:Type="Number">1.1567</Data></Cell>
+    <Cell><Data ss:Type="String">USD/EUR</Data></Cell>
+    <Cell><Data ss:Type="String">Analyst choice</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Put Premium</Data></Cell>
+    <Cell><Data ss:Type="String">PREM_PUT</Data></Cell>
+    <Cell ss:StyleID="LightBlue"><Data ss:Type="Number">0.017</Data></Cell>
+    <Cell><Data ss:Type="String">USD/EUR</Data></Cell>
+    <Cell><Data ss:Type="String">Scenario</Data></Cell>
+   </Row>
+   <Row></Row>
+   
+   <Row>
+    <Cell ss:MergeAcross="4" ss:StyleID="Header"><Data ss:Type="String">SECTION B: HEDGE STRATEGY CALCULATIONS</Data></Cell>
+   </Row>
+   <Row></Row>
+   <Row>
+    <Cell><Data ss:Type="String">1. FORWARD HEDGE</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Locked-in USD Proceeds</Data></Cell>
+    <Cell><Data ss:Type="String">USDforward</Data></Cell>
+    <Cell ss:StyleID="LightGray"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell><Data ss:Type="String">USD</Data></Cell>
+    <Cell ss:StyleID="LightGreen"><Data ss:Type="String">=FC_AMT*F0_in</Data></Cell>
+   </Row>
+   <Row></Row>
+   <Row>
+    <Cell><Data ss:Type="String">2. MONEY MARKET HEDGE</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Step a: Borrow EUR Today</Data></Cell>
+    <Cell></Cell>
+    <Cell ss:StyleID="LightGreen"><Data ss:Type="Number">12254901.96</Data></Cell>
+    <Cell><Data ss:Type="String">EUR</Data></Cell>
+    <Cell ss:StyleID="LightGreen"><Data ss:Type="String">=FC_AMT/(1+R_EUR*T_YRS)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Step b: Convert to USD at Spot</Data></Cell>
+    <Cell></Cell>
+    <Cell ss:StyleID="LightGreen"><Data ss:Type="Number">14175245.10</Data></Cell>
+    <Cell><Data ss:Type="String">USD</Data></Cell>
+    <Cell ss:StyleID="LightGreen"><Data ss:Type="String">=Step_a*S0_in</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Step c: Invest USD to Maturity</Data></Cell>
+    <Cell><Data ss:Type="String">USDMM</Data></Cell>
+    <Cell ss:StyleID="LightGray"><Data ss:Type="Number">14813131.13</Data></Cell>
+    <Cell><Data ss:Type="String">USD</Data></Cell>
+    <Cell ss:StyleID="LightGreen"><Data ss:Type="String">=Step_b*(1+R_USD*T_YRS)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">IRP Check: USDMM vs USDforward</Data></Cell>
+    <Cell></Cell>
+    <Cell><Data ss:Type="String">IRP VIOLATED</Data></Cell>
+   </Row>
+   <Row></Row>
+   <Row>
+    <Cell><Data ss:Type="String">3. PROTECTIVE PUT OPTION</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Amortized Premium Cost</Data></Cell>
+    <Cell><Data ss:Type="String">APC</Data></Cell>
+    <Cell ss:StyleID="LightGreen"><Data ss:Type="Number">222062.50</Data></Cell>
+    <Cell><Data ss:Type="String">USD</Data></Cell>
+    <Cell ss:StyleID="LightGreen"><Data ss:Type="String">=FC_AMT*PREM_PUT*(1+R_USD*T_YRS)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Break-Even Spot Rate</Data></Cell>
+    <Cell><Data ss:Type="String">BE_put</Data></Cell>
+    <Cell ss:StyleID="LightGray"><Data ss:Type="Number">1.1745</Data></Cell>
+    <Cell><Data ss:Type="String">USD/EUR</Data></Cell>
+    <Cell ss:StyleID="LightGreen"><Data ss:Type="String">=K_PUT+(PREM_PUT*(1+R_USD*T_YRS))</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Guaranteed Minimum Proceeds</Data></Cell>
+    <Cell><Data ss:Type="String">Min_USDput</Data></Cell>
+    <Cell ss:StyleID="LightGray"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell><Data ss:Type="String">USD</Data></Cell>
+    <Cell ss:StyleID="LightGreen"><Data ss:Type="String">=(K_PUT*FC_AMT)-APC</Data></Cell>
+   </Row>
+   <Row></Row>
+   
+   <Row>
+    <Cell ss:MergeAcross="4" ss:StyleID="Header"><Data ss:Type="String">SECTION C: SENSITIVITY ANALYSIS</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">ST (Spot Rate)</Data></Cell>
+    <Cell><Data ss:Type="String">USDunhedged</Data></Cell>
+    <Cell><Data ss:Type="String">USDforward</Data></Cell>
+    <Cell><Data ss:Type="String">USDput</Data></Cell>
+    <Cell><Data ss:Type="String">EERput</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.0989</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13735812.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1389</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1039</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13798312.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1389</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1089</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13860812.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1389</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1139</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13923312.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1389</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1189</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13985812.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1389</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1239</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14048312.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1389</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1289</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14110812.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1389</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1339</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14173312.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1389</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1389</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14235812.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1389</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1439</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14298312.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1389</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1489</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14360812.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1389</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1539</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14423312.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1389</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1589</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14485812.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14263750.00</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1411</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1639</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14548312.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14326250.00</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1461</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1689</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14610812.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14388750.00</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1511</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1739</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14673312.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14451250.00</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1561</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1789</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14735812.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14513750.00</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1611</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1839</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14798312.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14576250.00</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1661</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1889</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14860812.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14638750.00</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1711</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1939</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14923312.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14701250.00</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1761</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1989</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14985812.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14763750.00</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1811</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.2039</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">15048312.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14826250.00</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1861</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.2089</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">15110812.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14888750.00</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1911</Data></Cell>
+   </Row>
+   <Row>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.2139</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">15173312.50</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell ss:StyleID="Currency"><Data ss:Type="Number">14951250.00</Data></Cell>
+    <Cell ss:StyleID="Rate"><Data ss:Type="Number">1.1961</Data></Cell>
+   </Row>
+   <Row></Row>
+   
+   <Row>
+    <Cell ss:MergeAcross="4" ss:StyleID="Header"><Data ss:Type="String">SECTION D: SUMMARY DASHBOARD</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Strategy</Data></Cell>
+    <Cell><Data ss:Type="String">Result (USD)</Data></Cell>
+    <Cell><Data ss:Type="String">Key Takeaway</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Forward Hedge</Data></Cell>
+    <Cell ss:StyleID="LightGray"><Data ss:Type="Number">13637500.00</Data></Cell>
+    <Cell><Data ss:Type="String">Certainty benchmark (locked-in rate)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Money Market Hedge</Data></Cell>
+    <Cell ss:StyleID="LightGray"><Data ss:Type="Number">14813131.13</Data></Cell>
+    <Cell><Data ss:Type="String">IRP cross-check (violation detected)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Protective Put - Min Floor</Data></Cell>
+    <Cell ss:StyleID="LightGray"><Data ss:Type="Number">14236687.50</Data></Cell>
+    <Cell><Data ss:Type="String">Guaranteed minimum with upside retention</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Break-Even Spot Rate</Data></Cell>
+    <Cell ss:StyleID="LightGray"><Data ss:Type="Number">1.1745</Data></Cell>
+    <Cell><Data ss:Type="String">Spot rate where premium is recovered</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Recommendation</Data></Cell>
+    <Cell><Data ss:Type="String">TBD</Data></Cell>
+    <Cell><Data ss:Type="String">See Stage 5 analysis</Data></Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+</Workbook>
