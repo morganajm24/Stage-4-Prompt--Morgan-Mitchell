@@ -1,6 +1,7 @@
 # Stage-4-Prompt--Morgan-Mitchell
 Stage 4 – Prompt Engineering 
 FX HEDGING MODEL - AI GENERATION PROMPT
+Generated Worksheet- Excel Worsheet Below file:///Users/morganmitchell/Downloads/FX_Hedging_Model_MITCHELL%20(1).html
 
 GOAL
 Generate a complete, professional Excel workbook (.xlsx) that models three FX hedging strategies (Forward Contract, Money Market Hedge, and Protective Put Option) for a EUR receivable exposure. The model must calculate net USD proceeds, perform sensitivity analysis, validate Interest Rate Parity, and provide executive-ready decision support.
@@ -31,33 +32,39 @@ PREM_CALL = 0.022 USD per EUR (call option premium - reference only)
 SPREADSHEET REQUIREMENTS
 Named Ranges (Required)
 Create the following named ranges for all input variables and key outputs:
+
 Inputs:
 FC_AMT, T_DAYS, T_YRS
 S0_in, F0_in, R_USD, R_EUR
 K_PUT, K_CALL, PREM_PUT, PREM_CALL
+
 Outputs:
 USDforward (Forward hedge proceeds)
 USDMM (Money Market hedge proceeds)
 Min_USDput (Guaranteed minimum from put option)
 APC (Amortized Premium Cost)
 BE_put (Break-even spot rate for put option)
+
 Color Coding (Required)
 Apply consistent color coding throughout:
 YELLOW (RGB: 255, 255, 0) = User inputs / decision variables
 LIGHT BLUE (RGB: 173, 216, 230) = Market assumptions / external data
 LIGHT GREEN (RGB: 144, 238, 144) = Formula cells / calculations
 LIGHT GRAY (RGB: 211, 211, 211) = Final outputs / KPIs / summary metrics
+
 Workbook Structure
 Create a single worksheet named "FX Hedge Analysis" with the following sections:
 Section A: Input Variables & Market Data
 Table format with columns: Variable Name | Symbol | Value | Unit | Source
 Include all variables listed above
 Apply YELLOW fill to value cells, LIGHT BLUE fill to market rate values
+
 Section B: Hedge Strategy Calculations
 1. Forward Hedge (Hedge B)
 Formula: USDforward = FC_AMT × F0_in
 Cell should be named USDforward
 Apply GREEN fill to formula cell, GRAY fill to result
+
 2. Money Market Hedge (Verification) Three-step calculation with clear sub-steps:
 Step a: Borrow EUR today = FC_AMT / (1 + R_EUR × T_YRS)
 Step b: Convert to USD at spot = [Result from Step a] × S0_in
@@ -65,6 +72,7 @@ Step c: Invest USD to maturity = [Result from Step b] × (1 + R_USD × T_YRS)
 Final result should be named USDMM
 Include a validation note comparing USDMM to USDforward (IRP check)
 Apply GREEN fill to all calculation cells
+
 3. Protective Put Option (Hedge C)
 Calculate the following metrics:
 Amortized Premium Cost (APC):
@@ -79,23 +87,27 @@ Named range: Min_USDput
 Apply GREEN fill to all formula cells, GRAY fill to final results.
 Section C: Sensitivity Analysis Table
 Create a data table with the following structure:
+
 Column Headers:
 ST (Future Spot Rate at maturity - USD/EUR)
 USDunhedged (Unhedged proceeds)
 USDforward (Forward hedge proceeds)
 USDput (Net put option proceeds)
 EERput (Effective Exchange Rate with put)
+
 Formulas for each row:
 USDunhedged = ST × FC_AMT
 USDforward = FC_AMT × F0_in (constant for all rows)
 USDput = (MAX(K_PUT, ST) × FC_AMT) - APC
 EERput = USDput / FC_AMT
+
 Spot Rate Range:
 Start: 0.95 × S0_in (approximately 1.0989)
 End: 1.05 × S0_in (approximately 1.2145)
 Increment: 0.005 USD/EUR
 Generate sufficient rows to cover this entire range
 Apply standard formatting: headers in BOLD, data cells with GREEN fill for formulas.
+
 Section D: Summary Dashboard (Output Table)
 Create a summary table with columns: Strategy | Result (USD) | Key Takeaway
 Include rows for:
@@ -105,6 +117,7 @@ Protective Put - Min Floor (Min_USDput)
 Break-Even Spot Rate (BE_put)
 Recommendation (placeholder: "TBD - See Stage 5")
 Apply GRAY fill to all result cells.
+
 Section E: Payoff Visualization
 Create a line chart with:
 X-axis: Future Spot Rate (ST) from sensitivity table
@@ -113,6 +126,7 @@ Three series:
 Unhedged (ST × FC_AMT) - dashed line
 Forward (constant at USDforward) - solid horizontal line
 Put Option (hockey stick: floor + upside) - solid kinked line
+
 Chart formatting:
 Title: "FX Hedge Strategy Comparison"
 Legend position: Bottom
@@ -167,22 +181,27 @@ Leave input cells (YELLOW) unlocked for scenario testing
 
 VERIFICATION REQUIREMENTS
 Before finalizing the workbook, verify the following:
+
 1. Named Range Validation
 Confirm ALL named ranges exist and reference correct cells
 Test by using Name Manager or clicking in formula bar
+
 2. Formula Accuracy
 Forward Hedge: Manually verify USDforward = 12,500,000 × 1.0910 = $13,637,500
 Money Market Hedge: Verify three-step calculation produces USDMM ≈ $14,813,131
 Put Option Floor: Verify Min_USDput ≈ $14,236,688
 Break-Even Rate: Verify BE_put ≈ 1.1745
+
 3. Interest Rate Parity Check
 Compare USDMM vs USDforward
 Expected result: USDMM > USDforward (IRP violation due to assumed rates)
 Include a text note explaining the discrepancy
+
 4. Sensitivity Table Logic
 Verify that when ST < K_PUT, the put option proceeds = Min_USDput (constant floor)
 Verify that when ST > K_PUT, the put option proceeds increase linearly with ST
 Verify that USDforward remains constant across all ST values
+
 5. Chart Validation
 Confirm the put option line shows the "hockey stick" pattern (flat floor, then diagonal upside)
 Confirm the forward line is perfectly horizontal
@@ -221,7 +240,6 @@ APC
 BE_put
 [cell]
 =...
-
 
 EXPORT INSTRUCTIONS
 Return a downloadable Excel file (.xlsx) with all requirements implemented.
